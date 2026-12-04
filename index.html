@@ -4156,7 +4156,7 @@
                     <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="number" data-col="3" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[3]}" value="${c.score4 !== undefined ? c.score4 : ''}"></td>
                     <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="4" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[4]}" value="${c.score5 !== undefined ? c.score5 : ''}"></td>
                     <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="number" data-col="5" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[5]}" value="${c.score6 !== undefined ? c.score6 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="6" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[6]}" value="${c.score7 !== undefined ? c.score7 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" step="any" data-col="6" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="50" value="${c.score7 !== undefined ? c.score7 : ''}"></td>
                     `}
                     <td class="border border-black align-middle px-2 py-0 text-center font-bold text-black">${c.total !== undefined && !isNaN(c.total) ? c.total : ''}</td>
                     <td class="border border-black align-middle px-2 py-0 text-center font-bold ${c.passed ? 'text-green-600' : (c.passed === false ? 'text-red-600' : '')}">${c.passed ? 'ជាប់' : (c.passed === false ? 'ធ្លាក់' : '')}</td>
@@ -4165,6 +4165,46 @@
                 tbody.appendChild(tr);
             });
             
+            function isAutoHalfCol(colIdx) {
+                return currentExamKey !== 'outstanding' && colIdx === 6;
+            }
+
+            function processScoreInput(inputEl, cand, colIdx, source) {
+                const isHalf = isAutoHalfCol(colIdx);
+                const inputMax = isHalf ? 50 : (currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100));
+                if (inputEl.value !== '') {
+                    let val = parseFloat(inputEl.value);
+                    if (!isNaN(val)) {
+                        if (val > inputMax) { val = inputMax; inputEl.value = val; }
+                        if (val < 0) { val = 0; inputEl.value = 0; }
+                    }
+                }
+                inputEl.dataset.rawEdited = 'true';
+                let syncVal = inputEl.value;
+                if (isHalf && syncVal !== '') {
+                    const parsed = parseFloat(syncVal);
+                    if (!isNaN(parsed)) {
+                        syncVal = String(Math.round((parsed / 2) * 100) / 100);
+                    }
+                }
+                if (cand) syncCandidateScore(cand, colIdx, syncVal, source);
+            }
+
+            function finalizeScoreBlur(inputEl) {
+                const colIdx = parseInt(inputEl.getAttribute('data-col'));
+                if (isAutoHalfCol(colIdx) && inputEl.dataset.rawEdited === 'true') {
+                    inputEl.dataset.rawEdited = 'false';
+                    if (inputEl.value !== '') {
+                        let val = parseFloat(inputEl.value);
+                        if (!isNaN(val)) {
+                            if (val > 50) val = 50;
+                            if (val < 0) val = 0;
+                            inputEl.value = Math.round((val / 2) * 100) / 100;
+                        }
+                    }
+                }
+            }
+
             // Add desktop auto-calc & navigation logic for inputs
             const inputs = tbody.querySelectorAll('input[type="number"]');
             inputs.forEach(input => {
@@ -4246,6 +4286,7 @@
                     try { this.select(); } catch(e) {}
                 });
                 input.addEventListener('blur', function() {
+                    finalizeScoreBlur(this);
                     if (window.preScoreEditSnapshot && window.preScoreEditSnapshot !== JSON.stringify(mockCandidates || [])) {
                         try {
                             undoStack.push({
@@ -4269,20 +4310,12 @@
 
                 input.addEventListener('input', function() {
                     const colIdx = parseInt(this.getAttribute('data-col'));
-                    const maxScoreForCol = currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100);
-                    
-                    if (this.value !== '') {
-                        let val = parseInt(this.value);
-                        if (val > maxScoreForCol) this.value = maxScoreForCol;
-                        if (val < 0) this.value = 0;
-                    }
-
                     const row = this.closest('tr');
                     const rowIndex = Array.from(this.closest('tbody').children).indexOf(row);
                     const currentCandidate = filtered[rowIndex];
                     if (!currentCandidate) return;
 
-                    syncCandidateScore(currentCandidate, colIdx, this.value, 'desktop');
+                    processScoreInput(this, currentCandidate, colIdx, 'desktop');
                 });
             });
 
@@ -4335,7 +4368,7 @@
                                         <span class="truncate">${sName}</span>
                                         <span class="text-[9.5px] text-gray-400 font-normal">/${maxScores[colIdx]}</span>
                                     </div>
-                                    <input type="number" inputmode="decimal" min="0" max="${maxScores[colIdx]}" data-col="${colIdx}" value="${val}" class="mobile-card-score-input w-full h-10 text-center font-bold text-base bg-white border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
+                                    <input type="number" inputmode="decimal" step="any" min="0" max="${isAutoHalfCol(colIdx) ? 50 : maxScores[colIdx]}" data-col="${colIdx}" value="${val}" class="mobile-card-score-input w-full h-10 text-center font-bold text-base bg-white border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
                                 </div>
                             `;
                         });
@@ -4382,7 +4415,7 @@
                             const candKey = card.getAttribute('data-cand-key');
                             const cand = filtered.find(c => getCandidateKey(c) === candKey);
                             const colIdx = parseInt(this.getAttribute('data-col'));
-                            if (cand) syncCandidateScore(cand, colIdx, this.value, 'mobile-card');
+                            processScoreInput(this, cand, colIdx, 'mobile-card');
                         });
                         input.addEventListener('keydown', function(e) {
                             if (e.key === 'Enter') {
@@ -4419,6 +4452,7 @@
                             }
                         });
                         input.addEventListener('blur', function() {
+                            finalizeScoreBlur(this);
                             if (window.dirtyCandidateIds && window.dirtyCandidateIds.size > 0) {
                                 if (autoSaveDebounceTimer) clearTimeout(autoSaveDebounceTimer);
                                 autoSaveDebounceTimer = setTimeout(() => saveCandidates(true), 300);
@@ -4462,7 +4496,7 @@
                         const val = c[`score${colIdx+1}`] !== undefined ? c[`score${colIdx+1}`] : '';
                         subInputs += `
                             <td class="p-1 text-center border-r border-gray-200">
-                                <input type="number" inputmode="decimal" min="0" max="${maxScores[colIdx]}" data-col="${colIdx}" value="${val}" class="mobile-table-score-input w-12 h-8 text-center font-bold text-xs border border-gray-300 rounded focus:border-blue-600 focus:outline-none" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
+                                <input type="number" inputmode="decimal" step="any" min="0" max="${isAutoHalfCol(colIdx) ? 50 : maxScores[colIdx]}" data-col="${colIdx}" value="${val}" class="mobile-table-score-input w-12 h-8 text-center font-bold text-xs border border-gray-300 rounded focus:border-blue-600 focus:outline-none" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
                             </td>
                         `;
                     });
@@ -4487,9 +4521,10 @@
                         const candKey = tr.getAttribute('data-cand-key');
                         const cand = filtered.find(c => getCandidateKey(c) === candKey);
                         const colIdx = parseInt(this.getAttribute('data-col'));
-                        if (cand) syncCandidateScore(cand, colIdx, this.value, 'mobile-table');
+                        processScoreInput(this, cand, colIdx, 'mobile-table');
                     });
                     input.addEventListener('blur', function() {
+                        finalizeScoreBlur(this);
                         if (window.dirtyCandidateIds && window.dirtyCandidateIds.size > 0) {
                             if (autoSaveDebounceTimer) clearTimeout(autoSaveDebounceTimer);
                             autoSaveDebounceTimer = setTimeout(() => saveCandidates(true), 300);
@@ -4509,7 +4544,7 @@
             // Centralized Candidate Score Sync
             function syncCandidateScore(cand, colIdx, rawVal, source) {
                 const maxColScore = currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100);
-                let numVal = rawVal !== '' ? parseInt(rawVal) : undefined;
+                let numVal = rawVal !== '' ? parseFloat(rawVal) : undefined;
                 if (numVal !== undefined) {
                     if (isNaN(numVal) || numVal < 0) numVal = 0;
                     if (numVal > maxColScore) numVal = maxColScore;
