@@ -4169,6 +4169,11 @@
                 return currentExamKey !== 'outstanding' && colIdx === 6;
             }
 
+            function computeLanguageScore(rawVal) {
+                let val = Math.min(50, Math.max(0, rawVal));
+                return Math.max(0, Math.round((val - 25) * 100) / 100);
+            }
+
             function processScoreInput(inputEl, cand, colIdx, source) {
                 const isHalf = isAutoHalfCol(colIdx);
                 const inputMax = isHalf ? 50 : (currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100));
@@ -4184,7 +4189,7 @@
                 if (isHalf && syncVal !== '') {
                     const parsed = parseFloat(syncVal);
                     if (!isNaN(parsed)) {
-                        syncVal = String(Math.round((parsed / 2) * 100) / 100);
+                        syncVal = String(computeLanguageScore(parsed));
                     }
                 }
                 if (cand) syncCandidateScore(cand, colIdx, syncVal, source);
@@ -4197,9 +4202,7 @@
                     if (inputEl.value !== '') {
                         let val = parseFloat(inputEl.value);
                         if (!isNaN(val)) {
-                            if (val > 50) val = 50;
-                            if (val < 0) val = 0;
-                            inputEl.value = Math.round((val / 2) * 100) / 100;
+                            inputEl.value = computeLanguageScore(val);
                         }
                     }
                 }
