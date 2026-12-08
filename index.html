@@ -4593,12 +4593,15 @@
                 if (!window.dirtyCandidateIds) window.dirtyCandidateIds = new Set();
                 window.dirtyCandidateIds.add(cand.id);
 
-                // Recalculate candidate total
+                // Recalculate candidate total (A counts as 0 points)
                 let total = 0;
                 let hasValue = false;
                 for (let i = 1; i <= 7; i++) {
                     const sv = cand[`score${i}`];
-                    if (sv !== undefined && sv !== '' && sv !== 'A') {
+                    if (sv === 'A') {
+                        total += 0;
+                        hasValue = true;
+                    } else if (sv !== undefined && sv !== '') {
                         const num = parseFloat(sv);
                         if (!isNaN(num)) {
                             total += num;
@@ -5295,7 +5298,10 @@ function showTop3State() {
                 let hasValue = false;
                 
                 const addScoreVal = (val) => {
-                    if (val !== undefined && val !== '' && val !== 'A') {
+                    if (val === 'A') {
+                        total += 0;
+                        hasValue = true;
+                    } else if (val !== undefined && val !== '') {
                         const n = parseFloat(val);
                         if (!isNaN(n)) {
                             total += n;
