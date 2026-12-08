@@ -4146,17 +4146,17 @@
                     <td class="border border-black align-middle px-2 py-0 text-center "><span class="failed-candidate-target ${strikeClass}">${c.school}</span></td>
                     <td class="border border-black align-middle px-2 py-0 text-center " style="background-color: #fef08a;"><span class="failed-candidate-target ${strikeClass}">${c.subject}</span></td>
                     ${currentExamKey === 'outstanding' ? `
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="100" value="${c.score1 !== undefined ? c.score1 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score1 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score1 !== undefined ? c.score1 : ''}"></td>
                     <td class="border border-black align-middle px-2 py-0 text-center whitespace-nowrap" style="background-color: #f3f4f6;">វប្បធម៌ទូទៅ</td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="100" value="${c.score2 !== undefined ? c.score2 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score2 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score2 !== undefined ? c.score2 : ''}"></td>
                     ` : `
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[0]}" value="${c.score1 !== undefined ? c.score1 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="number" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[1]}" value="${c.score2 !== undefined ? c.score2 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="2" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[2]}" value="${c.score3 !== undefined ? c.score3 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="number" data-col="3" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[3]}" value="${c.score4 !== undefined ? c.score4 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" data-col="4" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[4]}" value="${c.score5 !== undefined ? c.score5 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="number" data-col="5" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="${maxScores[5]}" value="${c.score6 !== undefined ? c.score6 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="number" step="any" data-col="6" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold text-gray-800" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} min="0" max="50" value="${c.score7 !== undefined ? c.score7 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score1 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score1 !== undefined ? c.score1 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score2 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score2 !== undefined ? c.score2 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="2" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score3 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score3 !== undefined ? c.score3 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="3" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score4 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score4 !== undefined ? c.score4 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="4" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score5 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score5 !== undefined ? c.score5 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="5" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score6 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score6 !== undefined ? c.score6 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="6" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score7 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score7 !== undefined ? c.score7 : ''}"></td>
                     `}
                     <td class="border border-black align-middle px-2 py-0 text-center font-bold text-black">${c.total !== undefined && !isNaN(c.total) ? c.total : ''}</td>
                     <td class="border border-black align-middle px-2 py-0 text-center font-bold ${c.passed ? 'text-green-600' : (c.passed === false ? 'text-red-600' : '')}">${c.passed ? 'ជាប់' : (c.passed === false ? 'ធ្លាក់' : '')}</td>
@@ -4177,7 +4177,29 @@
             function processScoreInput(inputEl, cand, colIdx, source) {
                 const isHalf = isAutoHalfCol(colIdx);
                 const inputMax = isHalf ? 50 : (currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100));
-                if (inputEl.value !== '') {
+                const rawTrimmed = inputEl.value.trim();
+
+                if (rawTrimmed.toUpperCase() === 'A') {
+                    inputEl.value = 'A';
+                    inputEl.classList.add('text-red-600');
+                    inputEl.classList.remove('text-gray-800');
+                    inputEl.dataset.rawEdited = 'false';
+                    if (cand) syncCandidateScore(cand, colIdx, 'A', source);
+                    return;
+                }
+
+                inputEl.classList.remove('text-red-600');
+                inputEl.classList.add('text-gray-800');
+
+                if (rawTrimmed !== '') {
+                    let cleaned = rawTrimmed.replace(/[^0-9.]/g, '');
+                    const firstDot = cleaned.indexOf('.');
+                    if (firstDot !== -1) {
+                        cleaned = cleaned.slice(0, firstDot + 1) + cleaned.slice(firstDot + 1).replace(/\./g, '');
+                    }
+                    if (cleaned !== inputEl.value) {
+                        inputEl.value = cleaned;
+                    }
                     let val = parseFloat(inputEl.value);
                     if (!isNaN(val)) {
                         if (val > inputMax) { val = inputMax; inputEl.value = val; }
@@ -4196,6 +4218,11 @@
             }
 
             function finalizeScoreBlur(inputEl) {
+                if (inputEl.value.trim().toUpperCase() === 'A') {
+                    inputEl.value = 'A';
+                    inputEl.dataset.rawEdited = 'false';
+                    return;
+                }
                 const colIdx = parseInt(inputEl.getAttribute('data-col'));
                 if (isAutoHalfCol(colIdx) && inputEl.dataset.rawEdited === 'true') {
                     inputEl.dataset.rawEdited = 'false';
@@ -4209,7 +4236,7 @@
             }
 
             // Add desktop auto-calc & navigation logic for inputs
-            const inputs = tbody.querySelectorAll('input[type="number"]');
+            const inputs = tbody.querySelectorAll('input.score-input');
             inputs.forEach(input => {
                 input.addEventListener('keydown', function(e) {
                     const isDown = e.key === 'ArrowDown' || e.code === 'ArrowDown' || e.keyCode === 40;
@@ -4371,7 +4398,7 @@
                                         <span class="truncate">${sName}</span>
                                         <span class="text-[9.5px] text-gray-400 font-normal">/${maxScores[colIdx]}</span>
                                     </div>
-                                    <input type="number" inputmode="decimal" step="any" min="0" max="${isAutoHalfCol(colIdx) ? 50 : maxScores[colIdx]}" data-col="${colIdx}" value="${val}" class="mobile-card-score-input w-full h-10 text-center font-bold text-base bg-white border border-gray-300 rounded-md text-gray-800 focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
+                                    <input type="text" inputmode="text" data-col="${colIdx}" value="${val}" class="mobile-card-score-input w-full h-10 text-center font-bold text-base bg-white border border-gray-300 rounded-md ${val === 'A' ? 'text-red-600' : 'text-gray-800'} focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
                                 </div>
                             `;
                         });
@@ -4499,7 +4526,7 @@
                         const val = c[`score${colIdx+1}`] !== undefined ? c[`score${colIdx+1}`] : '';
                         subInputs += `
                             <td class="p-1 text-center border-r border-gray-200">
-                                <input type="number" inputmode="decimal" step="any" min="0" max="${isAutoHalfCol(colIdx) ? 50 : maxScores[colIdx]}" data-col="${colIdx}" value="${val}" class="mobile-table-score-input w-12 h-8 text-center font-bold text-xs border border-gray-300 rounded focus:border-blue-600 focus:outline-none" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
+                                <input type="text" inputmode="text" data-col="${colIdx}" value="${val}" class="mobile-table-score-input w-12 h-8 text-center font-bold text-xs border border-gray-300 rounded ${val === 'A' ? 'text-red-600' : 'text-gray-800'} focus:border-blue-600 focus:outline-none" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
                             </td>
                         `;
                     });
@@ -4547,13 +4574,19 @@
             // Centralized Candidate Score Sync
             function syncCandidateScore(cand, colIdx, rawVal, source) {
                 const maxColScore = currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100);
-                let numVal = rawVal !== '' ? parseFloat(rawVal) : undefined;
-                if (numVal !== undefined) {
-                    if (isNaN(numVal) || numVal < 0) numVal = 0;
-                    if (numVal > maxColScore) numVal = maxColScore;
+                let storedVal;
+                if (String(rawVal).trim().toUpperCase() === 'A') {
+                    storedVal = 'A';
+                } else if (rawVal !== '' && rawVal !== undefined && rawVal !== null) {
+                    let numVal = parseFloat(rawVal);
+                    if (!isNaN(numVal)) {
+                        if (numVal < 0) numVal = 0;
+                        if (numVal > maxColScore) numVal = maxColScore;
+                        storedVal = numVal;
+                    }
                 }
 
-                cand[`score${colIdx+1}`] = numVal;
+                cand[`score${colIdx+1}`] = storedVal;
                 cand.id = getCandidateKey(cand);
                 cand._updatedAt = new Date().toISOString();
 
@@ -4564,9 +4597,13 @@
                 let total = 0;
                 let hasValue = false;
                 for (let i = 1; i <= 7; i++) {
-                    if (cand[`score${i}`] !== undefined && !isNaN(cand[`score${i}`])) {
-                        total += cand[`score${i}`];
-                        hasValue = true;
+                    const sv = cand[`score${i}`];
+                    if (sv !== undefined && sv !== '' && sv !== 'A') {
+                        const num = parseFloat(sv);
+                        if (!isNaN(num)) {
+                            total += num;
+                            hasValue = true;
+                        }
                     }
                 }
                 cand.total = hasValue ? total : undefined;
@@ -4603,7 +4640,9 @@
                 if (card) {
                     const cardInput = card.querySelector(`.mobile-card-score-input[data-col="${colIdx}"]`);
                     if (cardInput && source !== 'mobile-card') {
-                        cardInput.value = numVal !== undefined ? numVal : '';
+                        cardInput.value = storedVal !== undefined ? storedVal : '';
+                        cardInput.classList.toggle('text-red-600', storedVal === 'A');
+                        cardInput.classList.toggle('text-gray-800', storedVal !== 'A');
                     }
                     const totBadge = card.querySelector('.card-total-badge');
                     if (totBadge) totBadge.textContent = cand.total !== undefined ? cand.total : '-';
@@ -4636,7 +4675,9 @@
                 if (mRow) {
                     const mInput = mRow.querySelector(`.mobile-table-score-input[data-col="${colIdx}"]`);
                     if (mInput && source !== 'mobile-table') {
-                        mInput.value = numVal !== undefined ? numVal : '';
+                        mInput.value = storedVal !== undefined ? storedVal : '';
+                        mInput.classList.toggle('text-red-600', storedVal === 'A');
+                        mInput.classList.toggle('text-gray-800', storedVal !== 'A');
                     }
                     const mTot = mRow.querySelector('.m-total-cell');
                     if (mTot) mTot.textContent = cand.total !== undefined ? cand.total : '-';
@@ -4659,7 +4700,9 @@
                 if (deskRow) {
                     const deskInputs = deskRow.querySelectorAll('input.score-input');
                     if (deskInputs[colIdx] && source !== 'desktop') {
-                        deskInputs[colIdx].value = numVal !== undefined ? numVal : '';
+                        deskInputs[colIdx].value = storedVal !== undefined ? storedVal : '';
+                        deskInputs[colIdx].classList.toggle('text-red-600', storedVal === 'A');
+                        deskInputs[colIdx].classList.toggle('text-gray-800', storedVal !== 'A');
                     }
                     const totalCell = currentExamKey === 'outstanding' ? deskRow.querySelector('td:nth-child(10)') : deskRow.querySelector('td:nth-child(14)');
                     const resultCell = currentExamKey === 'outstanding' ? deskRow.querySelector('td:nth-child(11)') : deskRow.querySelector('td:nth-child(15)');
@@ -5251,9 +5294,18 @@ function showTop3State() {
                 let total = 0;
                 let hasValue = false;
                 
+                const addScoreVal = (val) => {
+                    if (val !== undefined && val !== '' && val !== 'A') {
+                        const n = parseFloat(val);
+                        if (!isNaN(n)) {
+                            total += n;
+                            hasValue = true;
+                        }
+                    }
+                };
                 if (currentExamKey === 'outstanding') {
-                    if (c.score1 !== undefined && c.score1 !== '') { total += parseFloat(c.score1); hasValue = true; }
-                    if (c.score2 !== undefined && c.score2 !== '') { total += parseFloat(c.score2); hasValue = true; }
+                    addScoreVal(c.score1);
+                    addScoreVal(c.score2);
                     
                     if (hasValue) {
                         c.total = total;
@@ -5272,13 +5324,13 @@ function showTop3State() {
                         c.passed = undefined;
                     }
                 } else {
-                    if (c.score1 !== undefined && c.score1 !== '') { total += parseFloat(c.score1); hasValue = true; }
-                    if (c.score2 !== undefined && c.score2 !== '') { total += parseFloat(c.score2); hasValue = true; }
-                    if (c.score3 !== undefined && c.score3 !== '') { total += parseFloat(c.score3); hasValue = true; }
-                    if (c.score4 !== undefined && c.score4 !== '') { total += parseFloat(c.score4); hasValue = true; }
-                    if (c.score5 !== undefined && c.score5 !== '') { total += parseFloat(c.score5); hasValue = true; }
-                    if (c.score6 !== undefined && c.score6 !== '') { total += parseFloat(c.score6); hasValue = true; }
-                    if (c.score7 !== undefined && c.score7 !== '') { total += parseFloat(c.score7); hasValue = true; }
+                    addScoreVal(c.score1);
+                    addScoreVal(c.score2);
+                    addScoreVal(c.score3);
+                    addScoreVal(c.score4);
+                    addScoreVal(c.score5);
+                    addScoreVal(c.score6);
+                    addScoreVal(c.score7);
                     
                     if (hasValue) {
                         c.total = total;
