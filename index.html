@@ -463,8 +463,8 @@
                             <button class="exam-tab-btn admin-only px-6 py-4 text-sm font-medium text-gray-500 hover:text-blue-600 hover:bg-white outline-none transition whitespace-nowrap" onclick="switchExamTab(event, 'exam-seating')"><i class="fas fa-th mr-1"></i> ប្លង់តុតាមបន្ទប់</button>
                             <button class="exam-tab-btn admin-only px-6 py-4 text-sm font-medium text-gray-500 hover:text-blue-600 hover:bg-white outline-none transition whitespace-nowrap" onclick="switchExamTab(event, 'exam-attendance')"><i class="fas fa-clipboard-list mr-1"></i> បញ្ជីវត្តមានតាមបន្ទប់</button>
                             <button class="exam-tab-btn active px-6 py-4 text-sm font-bold text-blue-600 border-b-2 border-blue-600 outline-none whitespace-nowrap transition" onclick="switchExamTab(event, 'exam-results')"><i class="fas fa-trophy mr-1"></i> បញ្ជីសម្រង់ពិន្ទុ</button>
-                            <button class="exam-tab-btn admin-only px-6 py-4 text-sm font-medium text-gray-500 hover:text-blue-600 hover:bg-white outline-none transition whitespace-nowrap" onclick="switchExamTab(event, 'exam-dashboard'); updateDashboard();"><i class="fas fa-chart-pie mr-1"></i> Dashboard</button>
-                            <button class="exam-tab-btn admin-only px-6 py-4 text-sm font-medium text-gray-500 hover:text-blue-600 hover:bg-white outline-none transition whitespace-nowrap" onclick="switchExamTab(event, 'exam-transcript'); renderTranscriptView();"><i class="fas fa-id-card mr-1"></i> ព្រឹត្តិបត្រពិន្ទុ</button>
+                            <button class="exam-tab-btn px-6 py-4 text-sm font-medium text-gray-500 hover:text-blue-600 hover:bg-white outline-none transition whitespace-nowrap" onclick="switchExamTab(event, 'exam-dashboard'); updateDashboard();"><i class="fas fa-chart-pie mr-1"></i> Dashboard</button>
+                            <button class="exam-tab-btn px-6 py-4 text-sm font-medium text-gray-500 hover:text-blue-600 hover:bg-white outline-none transition whitespace-nowrap" onclick="switchExamTab(event, 'exam-transcript'); renderTranscriptView();"><i class="fas fa-id-card mr-1"></i> ព្រឹត្តិបត្រពិន្ទុ</button>
                         </div>
                     </div>
 
@@ -865,7 +865,7 @@
                                 <button onclick="showScoreInput()" class="bg-yellow-500 hover:bg-yellow-600 text-white font-medium px-6 py-2 rounded-lg transition shadow">
                                     <i class="fas fa-upload mr-2"></i> បញ្ចូលពិន្ទុ
                                 </button>
-                                <button onclick="showTop3State()" class="admin-only bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-lg transition shadow">
+                                <button onclick="showTop3State()" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-2 rounded-lg transition shadow">
                                     <i class="fas fa-medal mr-2"></i> បញ្ជីជ័យលាភី Top 3
                                 </button>
                             </div>
@@ -1082,7 +1082,7 @@
                         </div>
 
                         <!-- Top 3 Winners State -->
-                        <div id="resultTop3State" class="hidden admin-only">
+                        <div id="resultTop3State" class="hidden">
                             <!-- Toolbar Actions -->
                             <div class="flex flex-col sm:flex-row justify-between items-center mb-6 bg-white p-4 rounded-lg shadow-sm no-print">
                                 <h3 class="text-lg font-bold text-gray-800"><i class="fas fa-list-alt text-blue-500 mr-2"></i> លទ្ធផល</h3>
@@ -1257,7 +1257,7 @@
                     </div>
 
                     <!-- 5. Transcript (ព្រឹត្តិបត្រពិន្ទុ) Tab -->
-                    <div id="exam-transcript" class="exam-tab-content hidden admin-only">
+                    <div id="exam-transcript" class="exam-tab-content hidden">
                         <!-- Toolbar -->
                         <div class="flex flex-col lg:flex-row justify-between items-center mb-6 bg-white p-4 rounded-lg shadow-sm gap-3 no-print">
                             <h3 class="text-lg font-bold text-gray-800 whitespace-nowrap"><i class="fas fa-id-card text-blue-600 mr-2"></i> ព្រឹត្តិបត្រពិន្ទុបេក្ខជន</h3>
@@ -3420,8 +3420,8 @@
         }
 
         function switchExamTab(event, tabId) {
-            // In User mode, restrict navigation to Results tab only
-            if (isUserMode() && tabId !== 'exam-results' && tabId !== 'exam-result' && tabId !== 'exam-score') {
+            // In User mode, allow Results, Dashboard, and Transcript tabs
+            if (isUserMode() && tabId !== 'exam-results' && tabId !== 'exam-result' && tabId !== 'exam-score' && tabId !== 'exam-dashboard' && tabId !== 'exam-transcript') {
                 tabId = 'exam-results';
             }
 
@@ -4807,7 +4807,6 @@
         }
 
 function showTop3State() {
-            if (isUserMode()) return;
             document.getElementById('resultEmptyState').classList.add('hidden');
             document.getElementById('resultInputState').classList.add('hidden');
             document.getElementById('resultTop3State').classList.remove('hidden');
