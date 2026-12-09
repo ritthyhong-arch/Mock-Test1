@@ -5522,16 +5522,45 @@ function showTop3State() {
                             { name: 'ភាសាបរទេស', max: 25, val: c.score7 }
                         ]);
 
+                const getMentionColor = (men) => men === 'A' ? 'text-blue-600' : men === 'B' ? 'text-green-600' : men === 'C' ? 'text-yellow-600' : men === 'D' ? 'text-orange-500' : men === 'E' ? 'text-purple-600' : men === 'F' ? 'text-red-600' : 'text-gray-800';
+                const getRemarkFromMention = (men) => {
+                    switch (men) {
+                        case 'A': return 'ល្អប្រសើរ';
+                        case 'B': return 'ល្អណាស់';
+                        case 'C': return 'ល្អ';
+                        case 'D': return 'ល្អបង្គួរ';
+                        case 'E': return 'មធ្យម';
+                        case 'F': return 'ខ្សោយ';
+                        default: return '-';
+                    }
+                };
+                const getSubjectMentionAndRemark = (val, max) => {
+                    if (val === 'A') return { mention: 'F', remark: '<span class="text-red-600">អវត្តមាន</span>' };
+                    if (val === undefined || val === '' || isNaN(val)) return { mention: '-', remark: '-' };
+                    const ratio = Number(val) / max;
+                    let men = 'F';
+                    if (ratio >= 0.854) men = 'A';
+                    else if (ratio >= 0.76) men = 'B';
+                    else if (ratio >= 0.664) men = 'C';
+                    else if (ratio >= 0.57) men = 'D';
+                    else if (ratio >= 0.474) men = 'E';
+                    return { mention: men, remark: getRemarkFromMention(men) };
+                };
+
                 const rowsHtml = subjRows.map((sr, sIdx) => {
                     const dispVal = (sr.val === 'A')
-                        ? '<span class="text-red-600 font-bold">A (អវត្តមាន)</span>'
+                        ? '<span class="text-red-600 font-bold">A</span>'
                         : (sr.val !== undefined && sr.val !== '' && !isNaN(sr.val) ? toKhmerNum(sr.val) : '-');
+                    const { mention: subjMen, remark: subjRem } = getSubjectMentionAndRemark(sr.val, sr.max);
+                    const subjMColor = getMentionColor(subjMen);
                     return `
                         <tr>
                             <td class="border border-black px-2 py-1.5 text-center">${toKhmerNum(sIdx + 1)}</td>
                             <td class="border border-black px-3 py-1.5 text-left font-medium">${sr.name}</td>
                             <td class="border border-black px-2 py-1.5 text-center">${toKhmerNum(sr.max)}</td>
                             <td class="border border-black px-2 py-1.5 text-center font-bold">${dispVal}</td>
+                            <td class="border border-black px-2 py-1.5 text-center font-bold ${subjMColor}" style="font-family: 'Times New Roman', serif;">${subjMen}</td>
+                            <td class="border border-black px-2 py-1.5 text-center">${subjRem}</td>
                         </tr>
                     `;
                 }).join('');
@@ -5542,7 +5571,8 @@ function showTop3State() {
                 const rankStr = rankVal ? `លេខ ${toKhmerNum(rankVal)}` : '-';
                 const resultText = c.passed === true ? '<span class="text-green-700 font-bold">ជាប់</span>' : (c.passed === false ? '<span class="text-red-600 font-bold">ធ្លាក់</span>' : '-');
                 const m = c.mention || '';
-                const mColor = m === 'A' ? 'text-blue-600' : m === 'B' ? 'text-green-600' : m === 'C' ? 'text-yellow-600' : m === 'D' ? 'text-orange-500' : m === 'E' ? 'text-purple-600' : m === 'F' ? 'text-red-600' : 'text-gray-800';
+                const mColor = getMentionColor(m);
+                const totalRemark = m ? getRemarkFromMention(m) : '-';
                 const genderText = (c.gender === 'F' || c.gender === 'ស្រី') ? 'ស្រី' : 'ប្រុស';
                 const gradeText = toKhmerNum(extractGradeNumber(String(c.grade || '').trim()) || 12);
                 const pageBreakStyle = idx < list.length - 1 ? 'page-break-after: always;' : '';
@@ -5579,10 +5609,12 @@ function showTop3State() {
                         <table class="w-full border-collapse border border-black text-[13px] mb-4">
                             <thead>
                                 <tr class="bg-gray-100 font-moul text-center text-[12px]">
-                                    <th class="border border-black px-2 py-2" style="width: 10%;">ល.រ</th>
-                                    <th class="border border-black px-3 py-2 text-left" style="width: 45%;">មុខវិជ្ជា</th>
-                                    <th class="border border-black px-2 py-2" style="width: 20%;">ពិន្ទុអតិបរមា</th>
-                                    <th class="border border-black px-2 py-2" style="width: 25%;">ពិន្ទុទទួលបាន</th>
+                                    <th class="border border-black px-2 py-2" style="width: 7%;">ល.រ</th>
+                                    <th class="border border-black px-3 py-2 text-left" style="width: 31%;">មុខវិជ្ជា</th>
+                                    <th class="border border-black px-2 py-2" style="width: 14%;">ពិន្ទុអតិបរមា</th>
+                                    <th class="border border-black px-2 py-2" style="width: 16%;">ពិន្ទុទទួលបាន</th>
+                                    <th class="border border-black px-2 py-2" style="width: 12%;">និទ្ទេស</th>
+                                    <th class="border border-black px-2 py-2" style="width: 20%;">មូលវិចារ</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -5593,6 +5625,8 @@ function showTop3State() {
                                     <td colspan="2" class="border border-black px-3 py-2 text-right font-moul text-[12px]">ពិន្ទុសរុប</td>
                                     <td class="border border-black px-2 py-2 text-center">${toKhmerNum(maxTotal)}</td>
                                     <td class="border border-black px-2 py-2 text-center text-[15px] text-blue-900 print:text-black">${hasTotal ? toKhmerNum(c.total) : '-'}</td>
+                                    <td class="border border-black px-2 py-2 text-center font-bold ${mColor}" style="font-family: 'Times New Roman', serif;">${m || '-'}</td>
+                                    <td class="border border-black px-2 py-2 text-center">${totalRemark}</td>
                                 </tr>
                             </tfoot>
                         </table>
