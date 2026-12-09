@@ -23,6 +23,11 @@
 
     <style>
         body { font-family: 'Hanuman', sans-serif; background-color: #f3f4f6; }
+        /* Hide admin-only tabs, buttons, and panels in User and Viewer modes */
+        body.role-user .admin-only,
+        body.role-viewer .admin-only {
+            display: none !important;
+        }
         /* Remove number spinner arrows for clean grid like Excel */
         input.score-input::-webkit-outer-spin-button,
         input.score-input::-webkit-inner-spin-button {
