@@ -889,15 +889,18 @@
                                             <i class="fas fa-filter text-xs"></i>
                                         </div>
                                     </div>
-                                    <button class="undo-btn bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-medium px-3 py-2 rounded-lg transition shadow-sm text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center" onclick="undoAction()" title="មិនធ្វើវិញ (Ctrl+Z)" disabled>
+                                    <button class="undo-btn admin-only bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-medium px-3 py-2 rounded-lg transition shadow-sm text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center" onclick="undoAction()" title="មិនធ្វើវិញ (Ctrl+Z)" disabled>
                                         <i class="fas fa-undo mr-1 text-gray-600"></i> មិនធ្វើវិញ
                                     </button>
-                                    <button class="redo-btn bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-medium px-3 py-2 rounded-lg transition shadow-sm text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center" onclick="redoAction()" title="ធ្វើឡើងវិញ (Ctrl+Y)" disabled>
+                                    <button class="redo-btn admin-only bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 font-medium px-3 py-2 rounded-lg transition shadow-sm text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center" onclick="redoAction()" title="ធ្វើឡើងវិញ (Ctrl+Y)" disabled>
                                         <i class="fas fa-redo mr-1 text-gray-600"></i> ធ្វើឡើងវិញ
                                     </button>
                                     <!-- Auto-Save status badge for Results scoring -->
-                                    <div id="scoreAutoSaveIndicator" class="flex items-center px-3 py-1 rounded-lg bg-green-50 text-green-700 text-xs font-semibold border border-green-200 shadow-sm" title="ប្រព័ន្ធរក្សាទុកស្វ័យប្រវត្តិចូលទៅកាន់ Cloud រាល់ពេលវាយពិន្ទុ">
+                                    <div id="scoreAutoSaveIndicator" class="admin-only flex items-center px-3 py-1 rounded-lg bg-green-50 text-green-700 text-xs font-semibold border border-green-200 shadow-sm" title="ប្រព័ន្ធរក្សាទុកស្វ័យប្រវត្តិចូលទៅកាន់ Cloud រាល់ពេលវាយពិន្ទុ">
                                         <span id="scoreAutoSaveText"><span class="inline-block w-2 h-2 rounded-full bg-green-500 mr-1.5 animate-pulse"></span>បានរក្សាទុកស្វ័យប្រវត្តិ</span>
+                                    </div>
+                                    <div id="userReadOnlyScoreBadge" class="hidden items-center px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200 shadow-sm">
+                                        <i class="fas fa-lock mr-1.5 text-amber-600"></i> បានបិទការកែប្រែពិន្ទុ (សម្រាប់តែមើល)
                                     </div>
                                     <div class="relative group">
                                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
@@ -905,7 +908,7 @@
                                         </div>
                                         <input type="date" onchange="handleDateSelection(this)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-4 py-2 pl-9 rounded-lg transition shadow-sm text-sm cursor-pointer outline-none custom-date-input" style="color-scheme: dark;">
                                     </div>
-                                    <button class="bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-lg transition shadow-sm text-sm" onclick="saveCandidates(false)"><i class="fas fa-save mr-1"></i> រក្សាទុក</button>
+                                    <button class="admin-only bg-green-600 hover:bg-green-700 text-white font-medium px-4 py-2 rounded-lg transition shadow-sm text-sm" onclick="saveCandidates(false)"><i class="fas fa-save mr-1"></i> រក្សាទុក</button>
                                     <button class="bg-blue-100 hover:bg-blue-200 text-black font-medium px-4 py-2 rounded-lg transition shadow-sm text-sm" onclick="showTop3State()"><i class="fas fa-medal mr-1"></i> លទ្ធផល</button>
                                     <button class="bg-green-100 hover:bg-green-200 text-green-800 border border-green-300 font-medium px-4 py-2 rounded-lg transition shadow-sm text-sm" onclick="exportScoreToExcel()"><i class="fas fa-file-excel mr-1"></i> Excel</button>
                                     <button class="bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 font-medium px-4 py-2 rounded-lg transition shadow-sm text-sm" onclick="printScoreSheet()"><i class="fas fa-print mr-1"></i> Print</button>
@@ -1008,7 +1011,7 @@
                                         <span id="mobileBottomPassFail" class="text-[11px] font-semibold text-gray-600">ជាប់: 0 • ធ្លាក់: 0</span>
                                     </div>
                                     <div class="flex items-center gap-2">
-                                        <button onclick="saveCandidates(false)" class="bg-green-600 hover:bg-green-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow flex items-center gap-1 transition">
+                                        <button onclick="saveCandidates(false)" class="admin-only bg-green-600 hover:bg-green-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow flex items-center gap-1 transition">
                                             <i class="fas fa-save"></i><span>រក្សាទុក</span>
                                         </button>
                                         <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-2.5 py-1.5 rounded-lg text-xs border border-gray-300" title="ឡើងលើ">
@@ -2374,6 +2377,10 @@
         }
 
         async function saveCandidates(silent = false) {
+            if (isUserMode()) {
+                if (!silent) showToast('ប្រព័ន្ធបានបិទការកែប្រែពិន្ទុ (សម្រាប់តែមើលប៉ុណ្ណោះ)', 'info');
+                return false;
+            }
             if (autoSaveDebounceTimer) {
                 clearTimeout(autoSaveDebounceTimer);
                 autoSaveDebounceTimer = null;
@@ -4208,17 +4215,17 @@
                     <td class="border border-black align-middle px-2 py-0 text-center "><span class="failed-candidate-target ${strikeClass}">${c.school}</span></td>
                     <td class="border border-black align-middle px-2 py-0 text-center " style="background-color: #fef08a;"><span class="failed-candidate-target ${strikeClass}">${c.subject}</span></td>
                     ${currentExamKey === 'outstanding' ? `
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score1 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score1 !== undefined ? c.score1 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score1 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score1 !== undefined ? c.score1 : ''}"></td>
                     <td class="border border-black align-middle px-2 py-0 text-center whitespace-nowrap" style="background-color: #f3f4f6;">វប្បធម៌ទូទៅ</td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score2 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score2 !== undefined ? c.score2 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score2 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score2 !== undefined ? c.score2 : ''}"></td>
                     ` : `
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score1 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score1 !== undefined ? c.score1 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score2 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score2 !== undefined ? c.score2 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="2" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score3 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score3 !== undefined ? c.score3 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="3" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score4 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score4 !== undefined ? c.score4 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="4" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score5 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score5 !== undefined ? c.score5 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="5" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score6 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score6 !== undefined ? c.score6 : ''}"></td>
-                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="6" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score7 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${getCurrentUserRole() === "viewer" ? "readonly" : ""} value="${c.score7 !== undefined ? c.score7 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="0" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score1 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score1 !== undefined ? c.score1 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="1" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score2 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score2 !== undefined ? c.score2 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="2" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score3 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score3 !== undefined ? c.score3 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="3" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score4 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score4 !== undefined ? c.score4 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="4" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score5 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score5 !== undefined ? c.score5 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #f3f4f6;"><input type="text" inputmode="text" data-col="5" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score6 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score6 !== undefined ? c.score6 : ''}"></td>
+                    <td class="border border-black align-middle px-0 py-0 text-center" style="background-color: #e0f2fe;"><input type="text" inputmode="text" data-col="6" class="score-input w-full h-full min-w-0 text-center bg-transparent outline-none py-0 font-bold ${c.score7 === 'A' ? 'text-red-600' : 'text-gray-800'}" ${isUserMode() ? "readonly" : ""} value="${c.score7 !== undefined ? c.score7 : ''}"></td>
                     `}
                     <td class="border border-black align-middle px-2 py-0 text-center font-bold text-black">${c.total !== undefined && !isNaN(c.total) ? c.total : ''}</td>
                     <td class="border border-black align-middle px-2 py-0 text-center font-bold ${c.passed ? 'text-green-600' : (c.passed === false ? 'text-red-600' : '')}">${c.passed ? 'ជាប់' : (c.passed === false ? 'ធ្លាក់' : '')}</td>
@@ -4237,6 +4244,7 @@
             }
 
             function processScoreInput(inputEl, cand, colIdx, source) {
+                if (isUserMode()) return;
                 const isHalf = isAutoHalfCol(colIdx);
                 const inputMax = isHalf ? 50 : (currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100));
                 const rawTrimmed = inputEl.value.trim();
@@ -4366,7 +4374,7 @@
                 });
                 
                 input.addEventListener('mouseenter', function(e) {
-                    if (e.buttons === 1 && window.dragScoreValue !== undefined) {
+                    if (!this.readOnly && e.buttons === 1 && window.dragScoreValue !== undefined) {
                         this.value = window.dragScoreValue;
                         this.dispatchEvent(new Event('input'));
                         this.focus();
@@ -4460,7 +4468,7 @@
                                         <span class="truncate">${sName}</span>
                                         <span class="text-[9.5px] text-gray-400 font-normal">/${maxScores[colIdx]}</span>
                                     </div>
-                                    <input type="text" inputmode="text" data-col="${colIdx}" value="${val}" class="mobile-card-score-input w-full h-10 text-center font-bold text-base bg-white border border-gray-300 rounded-md ${val === 'A' ? 'text-red-600' : 'text-gray-800'} focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
+                                    <input type="text" inputmode="text" data-col="${colIdx}" value="${val}" class="mobile-card-score-input w-full h-10 text-center font-bold text-base bg-white border border-gray-300 rounded-md ${val === 'A' ? 'text-red-600' : 'text-gray-800'} focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-500" ${isUserMode() ? "readonly" : ""}>
                                 </div>
                             `;
                         });
@@ -4588,7 +4596,7 @@
                         const val = c[`score${colIdx+1}`] !== undefined ? c[`score${colIdx+1}`] : '';
                         subInputs += `
                             <td class="p-1 text-center border-r border-gray-200">
-                                <input type="text" inputmode="text" data-col="${colIdx}" value="${val}" class="mobile-table-score-input w-12 h-8 text-center font-bold text-xs border border-gray-300 rounded ${val === 'A' ? 'text-red-600' : 'text-gray-800'} focus:border-blue-600 focus:outline-none" ${getCurrentUserRole() === "viewer" ? "readonly" : ""}>
+                                <input type="text" inputmode="text" data-col="${colIdx}" value="${val}" class="mobile-table-score-input w-12 h-8 text-center font-bold text-xs border border-gray-300 rounded ${val === 'A' ? 'text-red-600' : 'text-gray-800'} focus:border-blue-600 focus:outline-none" ${isUserMode() ? "readonly" : ""}>
                             </td>
                         `;
                     });
@@ -4635,6 +4643,7 @@
 
             // Centralized Candidate Score Sync
             function syncCandidateScore(cand, colIdx, rawVal, source) {
+                if (isUserMode()) return;
                 const maxColScore = currentExamKey === 'outstanding' ? 100 : (maxScores[colIdx] || 100);
                 let storedVal;
                 if (String(rawVal).trim().toUpperCase() === 'A') {
@@ -6349,6 +6358,17 @@ function showTop3State() {
             
             document.body.classList.remove('role-admin', 'role-user', 'role-viewer');
             document.body.classList.add('role-' + role);
+
+            const readOnlyBadge = document.getElementById('userReadOnlyScoreBadge');
+            if (readOnlyBadge) {
+                if (role === 'admin') {
+                    readOnlyBadge.classList.add('hidden');
+                    readOnlyBadge.classList.remove('flex');
+                } else {
+                    readOnlyBadge.classList.remove('hidden');
+                    readOnlyBadge.classList.add('flex');
+                }
+            }
             
             if (role === 'admin') {
                 if (container) {
@@ -6369,10 +6389,10 @@ function showTop3State() {
             } else if (role === 'user') {
                 if (container) {
                     container.innerHTML = `
-                        <div class="flex items-center space-x-2 bg-blue-50 border border-blue-200 text-black text-xs px-3 py-1 rounded-full font-medium shadow-sm">
-                            <span><i class="fas fa-user-edit text-blue-600 mr-1"></i>របៀបបញ្ចូលពិន្ទុ</span>
-                            <button onclick="switchUserRole('viewer')" class="bg-gray-500 hover:bg-gray-600 text-white text-[11px] px-2.5 py-0.5 rounded-full font-bold transition shadow-sm flex items-center ml-1" title="ចាកចេញ">
-                                <i class="fas fa-arrow-right-from-bracket text-[10px] mr-1"></i> ចាកចេញ
+                        <div class="flex items-center space-x-2 bg-amber-50 border border-amber-200 text-amber-900 text-xs px-3 py-1 rounded-full font-medium shadow-sm">
+                            <span><i class="fas fa-lock text-amber-600 mr-1"></i>របៀបមើល (បិទការកែប្រែ)</span>
+                            <button onclick="openAdminLoginModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-[11px] px-2.5 py-0.5 rounded-full font-bold transition shadow-sm flex items-center ml-1" title="ចូល (Login)">
+                                <i class="fas fa-sign-in-alt text-[10px] mr-1"></i> ចូល (Login)
                             </button>
                         </div>
                     `;
@@ -6557,7 +6577,7 @@ function showTop3State() {
                 
                 if (newRole === 'user') {
                     showScoreInput();
-                    showToast('បានប្តូរទៅកាន់របៀបបញ្ចូលពិន្ទុ (User)', 'info');
+                    showToast('បានប្តូរទៅកាន់របៀបមើល (បិទការកែប្រែពិន្ទុ)', 'info');
                 } else {
                     // Re-render table to apply readonly
                     renderScoreTableForRoom(document.getElementById('top3RoomFilter').value);
