@@ -231,6 +231,22 @@
                 page-break-inside: avoid !important;
                 page-break-after: avoid !important;
             }
+            .transcript-paper {
+                box-shadow: none !important;
+                border: none !important;
+                margin: 0 auto !important;
+                padding: 4mm 8mm !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                page-break-after: always !important;
+                break-after: page !important;
+            }
+            .transcript-paper:last-child {
+                page-break-after: auto !important;
+                break-after: auto !important;
+            }
             #printableTop3Paper table {
                 page-break-inside: avoid !important;
                 margin-bottom: 2px !important;
@@ -5563,12 +5579,12 @@ function showTop3State() {
                     const subjMColor = getMentionColor(subjMen);
                     return `
                         <tr>
-                            <td class="border border-black px-2 py-1.5 text-center">${toKhmerNum(sIdx + 1)}</td>
-                            <td class="border border-black px-3 py-1.5 text-left font-medium">${sr.name}</td>
-                            <td class="border border-black px-2 py-1.5 text-center">${toKhmerNum(sr.max)}</td>
-                            <td class="border border-black px-2 py-1.5 text-center font-bold">${dispVal}</td>
-                            <td class="border border-black px-2 py-1.5 text-center font-bold ${subjMColor}" style="font-family: 'Times New Roman', serif;">${subjMen}</td>
-                            <td class="border border-black px-2 py-1.5 text-center">${subjRem}</td>
+                            <td class="border border-black px-2 py-1 text-center">${toKhmerNum(sIdx + 1)}</td>
+                            <td class="border border-black px-3 py-1 text-left font-medium">${sr.name}</td>
+                            <td class="border border-black px-2 py-1 text-center">${toKhmerNum(sr.max)}</td>
+                            <td class="border border-black px-2 py-1 text-center font-bold">${dispVal}</td>
+                            <td class="border border-black px-2 py-1 text-center font-bold ${subjMColor}" style="font-family: 'Times New Roman', serif;">${subjMen}</td>
+                            <td class="border border-black px-2 py-1 text-center">${subjRem}</td>
                         </tr>
                     `;
                 }).join('');
@@ -5583,29 +5599,28 @@ function showTop3State() {
                 const totalRemark = m ? getRemarkFromMention(m) : '-';
                 const genderText = (c.gender === 'F' || c.gender === 'ស្រី') ? 'ស្រី' : 'ប្រុស';
                 const gradeText = toKhmerNum(extractGradeNumber(String(c.grade || '').trim()) || 12);
-                const pageBreakStyle = idx < list.length - 1 ? 'page-break-after: always;' : '';
 
                 html += `
-                    <div class="transcript-paper bg-white shadow-xl print:shadow-none mx-auto px-8 py-6 border border-gray-200 print:border-none text-black" style="width: 100%; max-width: 210mm; box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Siemreap', sans-serif; ${pageBreakStyle}">
-                        <div class="relative mb-4">
-                            <div class="text-right font-moul text-[14px] leading-relaxed">
-                                <p>ព្រះរាជាណាចក្រកម្ពុជា</p>
-                                <p>ជាតិ សាសនា ព្រះមហាក្សត្រ</p>
-                            </div>
-                            <div class="text-left text-[13px] leading-relaxed -mt-10">
+                    <div class="transcript-paper bg-white shadow-xl print:shadow-none mx-auto px-7 py-5 border border-gray-200 print:border-none text-black" style="width: 100%; max-width: 210mm; box-sizing: border-box; font-family: 'Khmer OS Siemreap', 'Siemreap', sans-serif;">
+                        <div class="flex justify-between items-start mb-2">
+                            <div class="text-left text-[12.5px] leading-relaxed pt-4">
                                 <p class="font-moul">មន្ទីរអប់រំ យុវជន និង កីឡារាជធានីភ្នំពេញ</p>
                                 <p class="font-moul school-name-display">${schoolName}</p>
                             </div>
+                            <div class="text-center font-moul text-[13.5px] leading-relaxed">
+                                <p>ព្រះរាជាណាចក្រកម្ពុជា</p>
+                                <p>ជាតិ សាសនា ព្រះមហាក្សត្រ</p>
+                            </div>
                         </div>
 
-                        <div class="text-center my-4">
-                            <h2 class="font-moul text-[20px] text-blue-900 print:text-black">ព្រឹត្តិបត្រពិន្ទុ</h2>
-                            <p class="font-moul text-[14px] mt-1">${examTitle}</p>
-                            <p class="text-[13px] mt-0.5">សម័យប្រឡង៖ ${examDate}</p>
+                        <div class="text-center my-2">
+                            <h2 class="font-moul text-[19px] text-blue-900 print:text-black">ព្រឹត្តិបត្រពិន្ទុ</h2>
+                            <p class="font-moul text-[13.5px] mt-0.5">${examTitle}</p>
+                            <p class="text-[12.5px] mt-0.5">សម័យប្រឡង៖ ${examDate}</p>
                         </div>
 
-                        <div class="border border-black rounded p-3 mb-4 bg-gray-50/50 print:bg-transparent text-[13px] grid grid-cols-2 gap-y-1.5 gap-x-4">
-                            <div>គោត្តនាម-នាម៖ <span class="font-moul text-[14px]">${c.name || ''}</span></div>
+                        <div class="border border-black rounded p-2.5 mb-3 bg-gray-50/50 print:bg-transparent text-[12.5px] grid grid-cols-2 gap-y-1 gap-x-4">
+                            <div>គោត្តនាម-នាម៖ <span class="font-moul text-[13.5px]">${c.name || ''}</span></div>
                             <div>ភេទ៖ <span class="font-bold">${genderText}</span></div>
                             <div>លេខតុ៖ <span class="font-bold">${toKhmerNum(String(c.seat || '').trim())}</span></div>
                             <div>បន្ទប់លេខ៖ <span class="font-bold">${c.room || ''}</span></div>
@@ -5614,15 +5629,15 @@ function showTop3State() {
                             <div class="col-span-2">សាខា៖ <span class="font-bold">${c.school || ''}</span></div>
                         </div>
 
-                        <table class="w-full border-collapse border border-black text-[13px] mb-4">
+                        <table class="w-full border-collapse border border-black text-[12.5px] mb-3">
                             <thead>
-                                <tr class="bg-gray-100 font-moul text-center text-[12px]">
-                                    <th class="border border-black px-2 py-2" style="width: 7%;">ល.រ</th>
-                                    <th class="border border-black px-3 py-2 text-left" style="width: 31%;">មុខវិជ្ជា</th>
-                                    <th class="border border-black px-2 py-2" style="width: 14%;">ពិន្ទុអតិបរមា</th>
-                                    <th class="border border-black px-2 py-2" style="width: 16%;">ពិន្ទុទទួលបាន</th>
-                                    <th class="border border-black px-2 py-2" style="width: 12%;">និទ្ទេស</th>
-                                    <th class="border border-black px-2 py-2" style="width: 20%;">មូលវិចារ</th>
+                                <tr class="bg-gray-100 font-moul text-center text-[11.5px]">
+                                    <th class="border border-black px-2 py-1.5" style="width: 7%;">ល.រ</th>
+                                    <th class="border border-black px-3 py-1.5 text-left" style="width: 31%;">មុខវិជ្ជា</th>
+                                    <th class="border border-black px-2 py-1.5" style="width: 14%;">ពិន្ទុអតិបរមា</th>
+                                    <th class="border border-black px-2 py-1.5" style="width: 16%;">ពិន្ទុទទួលបាន</th>
+                                    <th class="border border-black px-2 py-1.5" style="width: 12%;">និទ្ទេស</th>
+                                    <th class="border border-black px-2 py-1.5" style="width: 20%;">មូលវិចារ</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -5630,35 +5645,35 @@ function showTop3State() {
                             </tbody>
                             <tfoot>
                                 <tr class="bg-blue-50/60 print:bg-gray-50 font-bold">
-                                    <td colspan="2" class="border border-black px-3 py-2 text-right font-moul text-[12px]">ពិន្ទុសរុប</td>
-                                    <td class="border border-black px-2 py-2 text-center">${toKhmerNum(maxTotal)}</td>
-                                    <td class="border border-black px-2 py-2 text-center text-[15px] text-blue-900 print:text-black">${hasTotal ? toKhmerNum(c.total) : '-'}</td>
-                                    <td class="border border-black px-2 py-2 text-center font-bold ${mColor}" style="font-family: 'Times New Roman', serif;">${m || '-'}</td>
-                                    <td class="border border-black px-2 py-2 text-center">${totalRemark}</td>
+                                    <td colspan="2" class="border border-black px-3 py-1.5 text-right font-moul text-[12px]">ពិន្ទុសរុប</td>
+                                    <td class="border border-black px-2 py-1.5 text-center">${toKhmerNum(maxTotal)}</td>
+                                    <td class="border border-black px-2 py-1.5 text-center text-[14.5px] text-blue-900 print:text-black">${hasTotal ? toKhmerNum(c.total) : '-'}</td>
+                                    <td class="border border-black px-2 py-1.5 text-center font-bold ${mColor}" style="font-family: 'Times New Roman', serif;">${m || '-'}</td>
+                                    <td class="border border-black px-2 py-1.5 text-center">${totalRemark}</td>
                                 </tr>
                             </tfoot>
                         </table>
 
-                        <div class="grid grid-cols-2 gap-3 border border-black rounded p-3 mb-6 text-center text-[13px]">
+                        <div class="grid grid-cols-2 gap-3 border border-black rounded p-2 mb-3 text-center text-[12.5px] break-inside-avoid">
                             <div class="border-r border-gray-300">
-                                <p class="text-gray-600 text-[12px]">លទ្ធផល</p>
-                                <p class="font-moul text-[15px] mt-1">${resultText}</p>
+                                <p class="text-gray-600 text-[11.5px]">លទ្ធផល</p>
+                                <p class="font-moul text-[14.5px] mt-0.5">${resultText}</p>
                             </div>
                             <div>
-                                <p class="text-gray-600 text-[12px]">និទ្ទេស</p>
-                                <p class="text-[18px] font-bold mt-0.5 ${mColor}" style="font-family: 'Times New Roman', serif;">${m || '-'}</p>
+                                <p class="text-gray-600 text-[11.5px]">និទ្ទេស</p>
+                                <p class="text-[17px] font-bold mt-0 ${mColor}" style="font-family: 'Times New Roman', serif;">${m || '-'}</p>
                             </div>
                         </div>
 
-                        <div class="flex justify-between items-start text-[12px] mt-4 break-inside-avoid">
+                        <div class="flex justify-between items-start text-[12px] mt-2 break-inside-avoid">
                             <div class="text-center min-w-[200px]">
-                                <p class="mt-5 font-moul text-[13px]">បានឃើញ និងឯកភាព</p>
-                                <p class="font-moul text-[14px] mt-1 pb-10">នាយកសាលា</p>
+                                <p class="mt-4 font-moul text-[13px]">បានឃើញ និងឯកភាព</p>
+                                <p class="font-moul text-[13.5px] mt-1 pb-6">នាយកសាលា</p>
                             </div>
-                            <div class="text-center min-w-[260px] space-y-1">
+                            <div class="text-center min-w-[260px] space-y-0.5">
                                 <p class="transcript-lunar-date cursor-pointer hover:bg-yellow-50 rounded px-1" contenteditable="true">${lunarDate}</p>
                                 <p>រាជធានីភ្នំពេញ <span class="transcript-solar-date cursor-pointer hover:bg-yellow-50 rounded px-1" contenteditable="true">${solarDate}</span></p>
-                                <p class="font-moul text-[14px] pt-1 pb-10">អ្នកធ្វើតារាង</p>
+                                <p class="font-moul text-[13.5px] pt-1 pb-6">អ្នកធ្វើតារាង</p>
                             </div>
                         </div>
                     </div>
