@@ -1248,6 +1248,10 @@
                                 <h4 class="text-md font-bold text-gray-700 mb-4 text-center font-moul">ក្រាបផ្លិត ភាគរយអ្នកជាប់ និងធ្លាក់</h4>
                                 <div style="position: relative; height: 350px; width: 100%;"><canvas id="pieChart"></canvas></div>
                             </div>
+                            <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-200 lg:col-span-2">
+                                <h4 class="text-md font-bold text-gray-700 mb-4 text-center font-moul">ក្រាបសរសរដេក ចំនួនសិស្សតាមនិទ្ទេស (A - F)</h4>
+                                <div style="position: relative; height: 320px; width: 100%;"><canvas id="mentionChart"></canvas></div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -5288,6 +5292,67 @@ function showTop3State() {
                     }
                 }
             });
+
+            // Draw Horizontal Bar Chart for Mentions A - F
+            const mentionCanvas = document.getElementById('mentionChart');
+            if (mentionCanvas) {
+                const mentionKeys = ['A', 'B', 'C', 'D', 'E', 'F'];
+                const mentionCounts = { A: 0, B: 0, C: 0, D: 0, E: 0, F: 0 };
+                filteredCandidates.forEach(c => {
+                    const m = String(c.mention || '').trim().toUpperCase();
+                    if (mentionCounts[m] !== undefined) {
+                        mentionCounts[m]++;
+                    }
+                });
+                const mentionData = mentionKeys.map(k => mentionCounts[k]);
+                const mentionColors = ['#2563eb', '#16a34a', '#ca8a04', '#f97316', '#9333ea', '#dc2626'];
+
+                if (window.mentionChartInst) {
+                    window.mentionChartInst.destroy();
+                }
+                const mentionCtx = mentionCanvas.getContext('2d');
+                window.mentionChartInst = new Chart(mentionCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: mentionKeys.map(k => `និទ្ទេស ${k}`),
+                        datasets: [{
+                            label: 'ចំនួនសិស្ស (នាក់)',
+                            data: mentionData,
+                            backgroundColor: mentionColors,
+                            borderRadius: 6,
+                            barThickness: 28
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        layout: { padding: { right: 50 } },
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                ticks: { stepSize: 1, precision: 0 }
+                            },
+                            y: {
+                                ticks: {
+                                    font: { weight: 'bold', size: 13, family: "'Battambang', Arial" }
+                                }
+                            }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            datalabels: {
+                                anchor: 'end',
+                                align: 'right',
+                                offset: 6,
+                                font: { weight: 'bold', size: 13, family: "'Battambang', Arial" },
+                                color: '#1f2937',
+                                formatter: function(value) { return value > 0 ? value + ' នាក់' : '0'; }
+                            }
+                        }
+                    }
+                });
+            }
         }
 
         // Auto-load saved candidates on page load
