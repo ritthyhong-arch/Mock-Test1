@@ -1294,6 +1294,14 @@
                                     </div>
                                 </div>
                                 <div class="relative">
+                                    <select id="transcriptBranchFilter" onchange="onTranscriptBranchChange()" class="appearance-none bg-white border border-gray-300 text-gray-700 font-medium py-2 pl-4 pr-10 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer shadow-sm transition max-w-[190px]">
+                                        <option value="all">ជ្រើសរើសសាខា</option>
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-gray-500">
+                                        <i class="fas fa-school text-xs"></i>
+                                    </div>
+                                </div>
+                                <div class="relative">
                                     <select id="transcriptStudentFilter" onchange="renderTranscriptView()" class="appearance-none bg-white border border-gray-300 text-gray-700 font-medium py-2 pl-4 pr-10 rounded-lg hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm cursor-pointer shadow-sm transition max-w-[230px]">
                                         <option value="all">គ្រប់បេក្ខជនក្នុងបន្ទប់</option>
                                     </select>
@@ -3193,14 +3201,22 @@
                 }
             }
             
-            if (selectDashBranch) {
+            const selectTranscriptBranch = document.getElementById('transcriptBranchFilter');
+            if (selectDashBranch || selectTranscriptBranch) {
                 let uniqueBranches = [...new Set(mockCandidates.map(c => String(c.school || 'ផ្សេងៗ').trim()))].filter(b => b !== '');
                 uniqueBranches.sort((a,b) => a.localeCompare(b, 'km'));
                 let branchHTML = '<option value="all">ជ្រើសរើសសាខា</option>';
                 uniqueBranches.forEach(b => {
                     branchHTML += `<option value="${b}">${b}</option>`;
                 });
-                selectDashBranch.innerHTML = branchHTML;
+                if (selectDashBranch) selectDashBranch.innerHTML = branchHTML;
+                if (selectTranscriptBranch) {
+                    const prevBranch = selectTranscriptBranch.value;
+                    selectTranscriptBranch.innerHTML = branchHTML;
+                    if (prevBranch && (uniqueBranches.includes(prevBranch) || prevBranch === 'all')) {
+                        selectTranscriptBranch.value = prevBranch;
+                    }
+                }
             }
 
             const selectDashSubject = document.getElementById('dashSubjectFilter');
@@ -5447,6 +5463,23 @@ function showTop3State() {
             renderTranscriptView();
         }
 
+        function onTranscriptBranchChange() {
+            const roomSel = document.getElementById('transcriptRoomFilter');
+            const branchSel = document.getElementById('transcriptBranchFilter');
+            const studentSel = document.getElementById('transcriptStudentFilter');
+            if (studentSel) studentSel.value = 'all';
+            if (branchSel && roomSel && branchSel.value !== 'all' && roomSel.value !== 'all') {
+                const hasInRoom = mockCandidates.some(c =>
+                    String(c.room || '').trim() === roomSel.value &&
+                    String(c.school || 'ផ្សេងៗ').trim() === branchSel.value
+                );
+                if (!hasInRoom) {
+                    roomSel.value = 'all';
+                }
+            }
+            renderTranscriptView();
+        }
+
         function renderTranscriptView() {
             if (typeof recalculateAllScores === 'function') {
                 recalculateAllScores(false);
@@ -5455,19 +5488,27 @@ function showTop3State() {
             if (!container) return;
 
             const roomSel = document.getElementById('transcriptRoomFilter');
+            const branchSel = document.getElementById('transcriptBranchFilter');
             const studentSel = document.getElementById('transcriptStudentFilter');
             const searchInput = document.getElementById('transcriptSearchInput');
 
             const roomVal = roomSel ? roomSel.value : 'all';
+            const branchVal = branchSel ? branchSel.value : 'all';
             const searchQuery = searchInput ? searchInput.value.trim().toLowerCase() : '';
 
             let roomCandidates = roomVal === 'all' ? [...mockCandidates] : mockCandidates.filter(c => String(c.room || '').trim() === roomVal);
+            if (branchVal !== 'all') {
+                roomCandidates = roomCandidates.filter(c => String(c.school || 'ផ្សេងៗ').trim() === branchVal);
+            }
             roomCandidates.sort((a, b) => (parseInt(String(a.seat).replace(/\D/g, ''), 10) || 0) - (parseInt(String(b.seat).replace(/\D/g, ''), 10) || 0));
 
-            // Populate student dropdown for selected room
+            // Populate student dropdown for selected room & branch
             if (studentSel) {
                 const prevStudent = studentSel.value;
-                let opts = '<option value="all">គ្រប់បេក្ខជនក្នុងបន្ទប់ (' + toKhmerNum(roomCandidates.length) + ' នាក់)</option>';
+                const allLabel = (roomVal === 'all' && branchVal !== 'all')
+                    ? `គ្រប់បេក្ខជនក្នុងសាខា (${toKhmerNum(roomCandidates.length)} នាក់)`
+                    : `គ្រប់បេក្ខជន (${toKhmerNum(roomCandidates.length)} នាក់)`;
+                let opts = `<option value="all">${allLabel}</option>`;
                 roomCandidates.forEach(c => {
                     const key = getCandidateKey(c);
                     opts += `<option value="${key}">តុ ${String(c.seat || '').trim()} - ${c.name || ''}</option>`;
