@@ -818,7 +818,7 @@
                                     <!-- Ministry Header (Top Left, shifted down) -->
                                     <div class="pt-12 text-left font-moul">
                                         <p class="text-[16px] leading-relaxed">មន្ទីរអប់រំ យុវជន និង កីឡារាជធានីភ្នំពេញ</p>
-                                        <p class="text-[16px] mt-1 school-name-display">សាលាបឋមសិក្សាអនុវត្តរាជធានី</p>
+                                        <p class="text-[16px] mt-1 school-name-display">សាលាបញ្ញាសាស្ត្រអន្តរជាតិ</p>
                                     </div>
                                     <div class="text-center mt-2">
                                         <p class="text-[16px] exam-title-display">ប្រឡងសាកល្បងលើកទី១</p>
@@ -1311,7 +1311,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                     <label class="block text-sm font-bold text-gray-700 mb-2">ឈ្មោះសាលា / ស្ថាប័ន <span class="text-red-500">*</span></label>
-                    <input type="text" id="settingSchoolName" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition bg-gray-50 focus:bg-white" placeholder="ឧ. អនុវិទ្យាល័យព្រែកឯង">
+                    <input type="text" id="settingSchoolName" required class="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none transition bg-gray-50 focus:bg-white" placeholder="ឧ. សាលាបញ្ញាសាស្ត្រអន្តរជាតិ">
                 </div>
                 
                 <div>
@@ -5484,7 +5484,7 @@ function showTop3State() {
                 rankMap[getCandidateKey(c)] = curRank;
             });
 
-            const schoolName = localStorage.getItem('setting_school_name') || 'អនុវិទ្យាល័យព្រែកឯង';
+            const schoolName = localStorage.getItem('setting_school_name') || 'សាលាបញ្ញាសាស្ត្រអន្តរជាតិ';
             const examTitle = currentExamKey === 'outstanding'
                 ? (localStorage.getItem('setting_exam_title') || 'ប្រឡងជ្រើសរើសសិស្សពូកែ')
                 : 'ប្រឡងសាកល្បងលើកទី១';
@@ -6913,7 +6913,7 @@ function handleDateSelection(input) {
     function loadGeneralSettings() {
         const getVal = (key, fallback) => localStorage.getItem(key) !== null ? localStorage.getItem(key) : fallback;
         
-        const schoolName = getVal('setting_school_name', 'អនុវិទ្យាល័យព្រែកឯង');
+        const schoolName = getVal('setting_school_name', 'សាលាបញ្ញាសាស្ត្រអន្តរជាតិ');
         const examTitle = getVal('setting_exam_title', 'ប្រឡងសាកល្បងលើកទី១');
         const principalName = getVal('setting_principal_name', '');
         const preparedByName = getVal('setting_prepared_by', '');
